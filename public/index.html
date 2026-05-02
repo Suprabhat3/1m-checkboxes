@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1 Million Checkboxes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Real-time Redis bitmap demo</p>
+          <h1>1 Million Checkboxes</h1>
+          <p class="lede">
+            Browse a million shared checkboxes. Login with Google to change state;
+            anonymous visitors can watch updates in real time.
+          </p>
+        </div>
+        <div class="auth-card">
+          <img id="avatar" class="avatar hidden" alt="User avatar" />
+          <div>
+            <strong id="authName">Checking session...</strong>
+            <p id="authDetail">Anonymous users are read-only.</p>
+          </div>
+          <a id="loginLink" class="button" href="/auth/google">Login with Google</a>
+          <button id="logoutButton" class="button subtle hidden" type="button">Logout</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article>
+          <span id="connectionState">Connecting</span>
+          <small>Socket status</small>
+        </article>
+        <article>
+          <span id="presenceCount">0</span>
+          <small>Connected viewers</small>
+        </article>
+        <article>
+          <span id="visibleRange">0-999</span>
+          <small>Visible IDs</small>
+        </article>
+      </section>
+
+      <section class="toolbar">
+        <button id="prevPage" type="button">Previous 1,000</button>
+        <label>
+          Jump to ID
+          <input id="jumpInput" type="number" min="0" max="999999" value="0" />
+        </label>
+        <button id="jumpButton" type="button">Load</button>
+        <button id="nextPage" type="button">Next 1,000</button>
+      </section>
+
+      <section class="grid-panel">
+        <div id="grid" class="checkbox-grid" aria-live="polite"></div>
+      </section>
+
+      <p id="toast" class="toast hidden"></p>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

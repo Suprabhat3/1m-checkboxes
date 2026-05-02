@@ -1,0 +1,245 @@
+:root {
+  --ink: #17201b;
+  --muted: #66736c;
+  --paper: #fffaf0;
+  --card: rgba(255, 255, 255, 0.84);
+  --line: rgba(23, 32, 27, 0.14);
+  --accent: #0d7c66;
+  --accent-dark: #075a4a;
+  --warm: #ffb703;
+  --danger: #bd3b36;
+  --shadow: 0 24px 70px rgba(22, 39, 31, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 183, 3, 0.38), transparent 32rem),
+    radial-gradient(circle at 80% 10%, rgba(13, 124, 102, 0.28), transparent 28rem),
+    linear-gradient(135deg, #fff7df 0%, #e4f2e7 100%);
+}
+
+button,
+input,
+.button {
+  font: inherit;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  font-family: Verdana, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.08em;
+}
+
+.lede {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.auth-card,
+.stats article,
+.toolbar,
+.grid-panel {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.auth-card {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+  padding: 22px;
+}
+
+.auth-card p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: 3px solid var(--warm);
+}
+
+.button,
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  color: white;
+  background: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.button:hover,
+button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.button.subtle {
+  color: var(--accent-dark);
+  background: rgba(13, 124, 102, 0.12);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stats article {
+  padding: 18px;
+}
+
+.stats span {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.stats small {
+  color: var(--muted);
+  font-family: Verdana, sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.toolbar label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-family: Verdana, sans-serif;
+  font-size: 0.8rem;
+}
+
+.toolbar input {
+  width: 170px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: white;
+}
+
+.grid-panel {
+  padding: 16px;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+}
+
+.check-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.check-cell input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.check-cell input:disabled {
+  cursor: not-allowed;
+}
+
+.check-cell span {
+  position: absolute;
+  bottom: 3px;
+  right: 6px;
+  color: var(--muted);
+  font-family: Verdana, sans-serif;
+  font-size: 0.62rem;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  max-width: 340px;
+  margin: 0;
+  border-radius: 18px;
+  padding: 14px 16px;
+  color: white;
+  background: var(--danger);
+  box-shadow: var(--shadow);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  }
+}
