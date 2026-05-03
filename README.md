@@ -279,14 +279,8 @@ How the limiter works:
 This protects the HTTP APIs and prevents a logged-in user from spamming checkbox toggles too quickly.
 
 ## Screenshots Or Demo Link
-
-Add screenshots or a demo video link here before publishing the repository.
-
-Demo video:
-
-```text
-Coming soon
-```
+Demo video link:
+[![Demo video](https://img.youtube.com/vi/bMD_59vt7Lo/0.jpg)](https://www.youtube.com/watch?v=bMD_59vt7Lo)
 
 Suggested screenshots:
 
